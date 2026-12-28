@@ -7,6 +7,15 @@ __pycache__/
 .venv/
 env/
 venv/
+*.egg-info/
+dist/
+build/
+
+# Tests / lint
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Logs
 *.log

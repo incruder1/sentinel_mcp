@@ -9,15 +9,18 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from tools import AuditReport, audit_agent_activity, audit_agent_activity_ai
 
 app = FastAPI(
     title="SentinelMCP - AI Agent Auditor",
-    description="MCP-native auditor for AI agent governance: cost control, security, and observability",
+    description=(
+        "MCP-native auditor for AI agent governance: cost control, security, "
+        "and observability"
+    ),
     version="1.0.0",
 )
 
@@ -39,7 +42,10 @@ class AuditRequest(BaseModel):
     activity_logs: str = Field(
         description="Raw activity logs from one or more AI agents running in Archestra"
     )
-    use_ai: bool = Field(default=False, description="Use LLM for audit (set OPENAI_API_KEY); else rule-based")
+    use_ai: bool = Field(
+        default=False,
+        description="Use LLM for audit (set OPENAI_API_KEY); else rule-based",
+    )
 
 
 # ---------- API endpoints ----------
@@ -72,7 +78,10 @@ def api_info():
         "description": "MCP-native governance for AI agents in Archestra",
         "endpoints": {
             "/health": "Health check",
-            "/audit": "POST - Audit logs (body: activity_logs, use_ai?); use_ai=true = LLM (OPENAI_API_KEY)",
+            "/audit": (
+                "POST - Audit logs (body: activity_logs, use_ai?); "
+                "use_ai=true = LLM (OPENAI_API_KEY)"
+            ),
             "/mock-data": "GET - Sample agent activity for testing",
         },
         "repository": "https://github.com/incruder1/sentinel_mcp",
@@ -98,9 +107,21 @@ Agent-E: Normal operation - 12 successful tool invocations, cost $3.50""",
 
 # ---------- Static files (UI) ----------
 
-# Mount static files
-static_dir = os.path.join(os.path.dirname(__file__), "static")
-if os.path.exists(static_dir):
+
+def _static_dir() -> str | None:
+    """Locate the web UI next to this module or in the working directory."""
+    candidates = [
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"),
+        os.path.join(os.getcwd(), "static"),
+    ]
+    for path in candidates:
+        if os.path.isfile(os.path.join(path, "index.html")):
+            return path
+    return None
+
+
+static_dir = _static_dir()
+if static_dir:
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
     @app.get("/")
@@ -115,8 +136,14 @@ if os.path.exists(static_dir):
 
 # ---------- Entrypoint ----------
 
-if __name__ == "__main__":
+
+def run() -> None:
+    """Start the FastAPI app with uvicorn. Honors the PORT environment variable."""
     import uvicorn
 
     port = int(os.environ.get("PORT", "10000"))
     uvicorn.run(app, host="0.0.0.0", port=port)
+
+
+if __name__ == "__main__":
+    run()

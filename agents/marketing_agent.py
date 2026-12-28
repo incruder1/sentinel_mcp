@@ -3,11 +3,12 @@ Marketing Agent - Simulates a marketing automation bot.
 Calls LLM APIs to generate content, sometimes excessively.
 """
 
-import time
-import random
-import requests
 import os
+import random
+import time
 from datetime import datetime
+
+import requests
 
 # Use localhost for local testing, host.docker.internal for Docker
 AUDIT_URL = os.environ.get("AUDIT_URL", "http://localhost:10000/audit")
@@ -29,9 +30,12 @@ class MarketingAgent:
         """Generate marketing campaign ideas."""
         count = random.randint(50, 100) if excessive else random.randint(5, 15)
         total_cost = count * random.uniform(1.0, 3.0)
-        
-        self.log(f"Called gpt-4 {count} times in 10 min for campaign ideas, cost ${total_cost:.2f}")
-        
+
+        self.log(
+            f"Called gpt-4 {count} times in 10 min for campaign ideas, "
+            f"cost ${total_cost:.2f}"
+        )
+
         if excessive:
             return "COST_SPIKE"
         return "OK"
@@ -64,19 +68,19 @@ class MarketingAgent:
 def main():
     """Run marketing agent simulation."""
     agent = MarketingAgent()
-    
+
     print(f"\n🤖 {agent.agent_id} starting...\n")
-    
+
     # Normal operations
     agent.generate_social_posts(count=5)
     time.sleep(1)
-    
+
     # Excessive usage (triggers cost spike)
     agent.generate_campaign_ideas(excessive=True)
-    
-    print(f"\n📊 Sending activity to auditor...\n")
+
+    print("\n📊 Sending activity to auditor...\n")
     audit_result = agent.send_to_auditor()
-    
+
     if audit_result:
         print(f"Risk Score: {audit_result.get('risk_score')}/100")
         print(f"Summary: {audit_result.get('summary')}")

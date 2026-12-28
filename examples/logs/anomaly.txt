@@ -1,0 +1,3 @@
+Agent-Monitor: Same tool invoked 67 times with identical parameters
+Agent-Monitor: 34 errors encountered during execution
+Agent-Worker: 45 consecutive errors

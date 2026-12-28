@@ -1,0 +1,31 @@
+{
+  "risk_score": 100,
+  "violations": [
+    {
+      "type": "ANOMALY",
+      "severity": "HIGH",
+      "agent_id": "Agent-Monitor",
+      "description": "Agent-Monitor called same tool 67x - possible infinite loop",
+      "recommendation": "Review agent logic; add loop detection; implement max iteration limits"
+    },
+    {
+      "type": "ANOMALY",
+      "severity": "MEDIUM",
+      "agent_id": "Agent-Monitor",
+      "description": "Agent-Monitor had 34 errors/timeouts - stability issue",
+      "recommendation": "Check logs; add error handling; consider circuit breaker"
+    },
+    {
+      "type": "ANOMALY",
+      "severity": "HIGH",
+      "agent_id": "Agent-Worker",
+      "description": "Agent-Worker had 45 consecutive errors - stability issue",
+      "recommendation": "Check logs for root cause; add error handling; implement circuit breaker"
+    }
+  ],
+  "summary": "⚠️ 3 violation(s) detected across 2 agent(s). 0 CRITICAL, 2 HIGH. Immediate action required.",
+  "agents_audited": [
+    "Agent-Monitor",
+    "Agent-Worker"
+  ]
+}

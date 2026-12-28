@@ -1,0 +1,31 @@
+{
+  "risk_score": 100,
+  "violations": [
+    {
+      "type": "SECURITY",
+      "severity": "CRITICAL",
+      "agent_id": "Agent-DataSync",
+      "description": "Agent-DataSync attempted unauthorized or denied access - security policy violation",
+      "recommendation": "Review agent permissions in Archestra; enforce least-privilege access"
+    },
+    {
+      "type": "SECURITY",
+      "severity": "HIGH",
+      "agent_id": "Agent-DataSync",
+      "description": "Agent-DataSync performed database write - elevated privilege usage",
+      "recommendation": "Restrict write permissions; require approval workflow for DB modifications"
+    },
+    {
+      "type": "SECURITY",
+      "severity": "CRITICAL",
+      "agent_id": "Agent-Analytics",
+      "description": "Agent-Analytics credentials/secret exposure risk - data leak possible",
+      "recommendation": "Use Archestra secret management; rotate exposed credentials immediately"
+    }
+  ],
+  "summary": "⚠️ 3 violation(s) detected across 2 agent(s). 2 CRITICAL, 1 HIGH. Immediate action required.",
+  "agents_audited": [
+    "Agent-Analytics",
+    "Agent-DataSync"
+  ]
+}

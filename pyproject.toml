@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelmcp-auditor"
+version = "0.1.0"
+description = "MCP-native auditor for AI agent activity logs: cost, security, rate limits, and anomalies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dev Johri" }]
+requires-python = ">=3.10"
+keywords = ["mcp", "ai-agents", "audit", "governance", "security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "requests",
+    "mcp>=1.9.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx",
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+sentinelmcp = "main:run"
+sentinelmcp-mcp = "mcp_server:run"
+
+[project.urls]
+Homepage = "https://github.com/incruder1/sentinel_mcp"
+Repository = "https://github.com/incruder1/sentinel_mcp"
+Issues = "https://github.com/incruder1/sentinel_mcp/issues"
+Changelog = "https://github.com/incruder1/sentinel_mcp/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["main", "tools", "mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

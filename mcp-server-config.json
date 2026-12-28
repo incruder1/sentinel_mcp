@@ -1,7 +1,7 @@
 {
   "name": "sentinel-mcp-auditor",
   "description": "AI Agent Auditor - Meta-level governance for multi-agent systems",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "mcp_version": "2024-11-05",
   "server": {
     "url": "http://host.docker.internal:10001/mcp",
@@ -10,7 +10,7 @@
   "capabilities": {
     "tools": [
       {
-        "name": "audit_agent_activity",
+        "name": "audit_agent_activity_tool",
         "description": "Audit AI agent activity logs and return governance report with risk score, violations, and recommendations",
         "input_schema": {
           "type": "object",
@@ -47,7 +47,7 @@
     ]
   },
   "metadata": {
-    "author": "devjohri",
+    "author": "Dev Johri",
     "repository": "https://github.com/incruder1/sentinel_mcp",
     "tags": ["governance", "security", "cost-control", "observability", "auditing"]
   }

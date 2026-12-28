@@ -6,6 +6,7 @@ Run this to see the auditor in action with realistic scenarios.
 
 import json
 import os
+
 import requests
 
 BASE_URL = os.environ.get("BASE_URL", "http://localhost:10000")

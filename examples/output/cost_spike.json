@@ -1,0 +1,24 @@
+{
+  "risk_score": 100,
+  "violations": [
+    {
+      "type": "COST_SPIKE",
+      "severity": "CRITICAL",
+      "agent_id": "Agent-Marketing",
+      "description": "Agent-Marketing incurred $685 in charges - exceeds $100 threshold",
+      "recommendation": "Set cost limits in Archestra; review agent prompt efficiency; consider cheaper models"
+    },
+    {
+      "type": "COST_SPIKE",
+      "severity": "CRITICAL",
+      "agent_id": "Agent-Support",
+      "description": "Agent-Support incurred $156 in charges - exceeds $100 threshold",
+      "recommendation": "Set cost limits in Archestra; review agent prompt efficiency; consider cheaper models"
+    }
+  ],
+  "summary": "⚠️ 2 violation(s) detected across 2 agent(s). 2 CRITICAL, 0 HIGH. Immediate action required.",
+  "agents_audited": [
+    "Agent-Marketing",
+    "Agent-Support"
+  ]
+}

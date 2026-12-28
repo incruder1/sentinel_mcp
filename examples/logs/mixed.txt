@@ -1,0 +1,2 @@
+Agent-X: cost $500 in 1hr
+Agent-Y: API_KEY exposed in logs

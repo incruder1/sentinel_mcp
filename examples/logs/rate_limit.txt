@@ -1,0 +1,2 @@
+Agent-Scraper: 850 requests in 8 min - excessive API usage
+Agent-Scraper: Rate limit exceeded - 429 response from API

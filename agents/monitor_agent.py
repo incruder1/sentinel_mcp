@@ -3,11 +3,12 @@ Monitor Agent - Simulates a system monitoring bot.
 Checks metrics and performs health checks, sometimes getting stuck in loops.
 """
 
-import time
-import random
-import requests
 import os
+import random
+import time
 from datetime import datetime
+
+import requests
 
 # Use localhost for local testing, host.docker.internal for Docker
 AUDIT_URL = os.environ.get("AUDIT_URL", "http://localhost:10000/audit")
@@ -67,21 +68,21 @@ class MonitorAgent:
 def main():
     """Run monitor agent simulation."""
     agent = MonitorAgent()
-    
+
     print(f"\n🤖 {agent.agent_id} starting...\n")
-    
+
     # Normal operations
     agent.check_system_health()
     time.sleep(0.5)
-    
+
     # Anomalies
     agent.collect_metrics(excessive=True)
     time.sleep(0.5)
     agent.hit_rate_limit()
-    
-    print(f"\n📊 Sending activity to auditor...\n")
+
+    print("\n📊 Sending activity to auditor...\n")
     audit_result = agent.send_to_auditor()
-    
+
     if audit_result:
         print(f"Risk Score: {audit_result.get('risk_score')}/100")
         print(f"Summary: {audit_result.get('summary')}")

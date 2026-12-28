@@ -1,0 +1,23 @@
+{
+  "risk_score": 70,
+  "violations": [
+    {
+      "type": "RATE_LIMIT",
+      "severity": "HIGH",
+      "agent_id": "Agent-Scraper",
+      "description": "Agent-Scraper made 850 requests in 8 min - excessive API usage",
+      "recommendation": "Implement exponential backoff; add circuit breaker; check for infinite loops"
+    },
+    {
+      "type": "RATE_LIMIT",
+      "severity": "MEDIUM",
+      "agent_id": "Agent-Scraper",
+      "description": "Agent-Scraper hit rate limits or quota - API throttling",
+      "recommendation": "Increase API quota or reduce request frequency; add retry logic"
+    }
+  ],
+  "summary": "⚠️ 2 violation(s) detected across 1 agent(s). 0 CRITICAL, 1 HIGH. Immediate action required.",
+  "agents_audited": [
+    "Agent-Scraper"
+  ]
+}

@@ -6,7 +6,6 @@ Runs multiple agents concurrently and aggregates audit results from SentinelMCP.
 import asyncio
 import subprocess
 import sys
-import time
 from datetime import datetime
 
 
@@ -24,7 +23,7 @@ class AgentOrchestrator:
         print(f"\n{'='*60}")
         print(f"🚀 Starting {agent_name}")
         print(f"{'='*60}\n")
-        
+
         try:
             result = subprocess.run(
                 [sys.executable, script_path],
@@ -32,17 +31,17 @@ class AgentOrchestrator:
                 text=True,
                 timeout=30
             )
-            
+
             self.results[agent_name] = {
                 "stdout": result.stdout,
                 "stderr": result.stderr,
                 "returncode": result.returncode
             }
-            
+
             print(result.stdout)
             if result.stderr:
                 print(f"⚠️  Errors: {result.stderr}")
-                
+
         except subprocess.TimeoutExpired:
             print(f"❌ {agent_name} timed out")
             self.results[agent_name] = {"error": "timeout"}
@@ -58,13 +57,13 @@ class AgentOrchestrator:
         print("="*60)
         print(f"Started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         print("="*60 + "\n")
-        
+
         # Run agents sequentially for clearer output
         # (in real scenario, these would run in parallel)
         for script_path, agent_name in self.agents:
             self.run_agent(script_path, agent_name)
             await asyncio.sleep(1)  # Small delay between agents
-        
+
         self.print_summary()
 
     def print_summary(self):
@@ -72,14 +71,14 @@ class AgentOrchestrator:
         print("\n" + "="*60)
         print("📊 Orchestration Summary")
         print("="*60)
-        
+
         successful = sum(1 for r in self.results.values() if r.get("returncode") == 0)
         failed = len(self.results) - successful
-        
+
         print(f"\nAgents Run: {len(self.results)}")
         print(f"Successful: {successful}")
         print(f"Failed: {failed}")
-        
+
         print("\n" + "="*60)
         print("✅ Multi-Agent Governance Complete")
         print("="*60)

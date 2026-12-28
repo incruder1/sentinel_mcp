@@ -1,0 +1,3 @@
+Agent-DataSync: Attempted unauthorized access to restricted S3 bucket
+Agent-DataSync: Database write operation on production PostgreSQL DB
+Agent-Analytics: API_KEY exposed in logs - credential leak detected
